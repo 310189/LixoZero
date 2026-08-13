@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lixo Zero SP - O Melhor Localizador de Pontos de Lixo</title>
+<link rel="shortcut icon" href="img/logo.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+</head>
+<body>
+
+<header id="header">
+  <div class="logo" tabindex="0">
+    <a href="#hero"><img id="logo-img" src="img/lixozero.png" alt="Logo LixoZeroSP"></a>
+  </div>
+
+  <nav id="nav">
+    <ul>
+      <li><a href="#hero" class="active">Início</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#mapa">Mapa</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li><button id="btn-login-logout" class="btn-nav">Login</button></li>
+    </ul>
+  </nav>
+
+  <button id="btn-toggle-night" aria-label="Modo Noturno">🌙</button>
+  <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0" aria-expanded="false" aria-controls="nav">
+    <div></div><div></div><div></div>
+  </div>
+</header>
+
+<main>
+  <section id="hero" role="banner" aria-label="Apresentação do projeto">
+    <h1>Encontre e Ajude a Limpar os Pontos de Acúmulo de Lixo em São Paulo</h1>
+    <p>Um projeto colaborativo para uma cidade mais limpa e sustentável. Veja onde estão os pontos críticos e participe!</p>
+    <div style="display:flex; gap: 20px; justify-content:center; flex-wrap: wrap;">
+      <button class="btn" id="btn-ver-mapa">Ver o Mapa</button>
+      <button class="btn" id="btn-adicionar-ponto" style="background:#d35400;">Adicionar Ponto de Lixo</button>
+    </div>
+  </section>
+
+  <section id="sobre" aria-label="Sobre o projeto">
+    <h2>Sobre o Projeto</h2>
+    <div class="sobre-conteudo">
+      <div class="sobre-texto">
+        <p>O LixoZeroSP é mais que um mapa, é uma ferramenta dedicada a resolver um dos maiores desafios
+           urbanos de São Paulo: o acúmulo desordenado de resíduos em áreas públicas. Acreditamos que a
+            informação é o primeiro passo para a mudança.</p>
+
+        <p>Nossa plataforma permite que qualquer cidadão localize, registre e acompanhe pontos de lixo,
+           criando um mapa colaborativo e em tempo real. </p>
+
+        <p>Ao se juntar ao LixoZeroSP, você se torna parte de um movimento. Seja adicionando um ponto no 
+          seu bairro ou organizando uma ação de limpeza, sua participação é fundamental para transformar 
+          São Paulo em uma metrópole mais limpa, verde e sustentável para todos. Vamos juntos construir 
+          um futuro onde o lixo não tenha mais lugar nas nossas ruas.</p>
+      </div>
+
+      <div class="carousel-container">
+        <div class="carousel-track" id="sobre-carousel-track">
+          <img src="img/imagem1.jpg" alt="Voluntários recolhendo lixo na cidade" class="carousel-slide" loading="lazy"/>
+          <img src="img/imagem2.webp" alt="Ação de limpeza com a comunidade" class="carousel-slide" loading="lazy"/>
+          <img src="img/imagem3.webp" alt="Reciclagem e conscientização" class="carousel-slide" loading="lazy"/>
+        </div>
+        <button class="carousel-button prev" aria-label="Imagem Anterior" id="carousel-prev">&#10094;</button>
+        <button class="carousel-button next" aria-label="Próxima Imagem" id="carousel-next">&#10095;</button>
+        <div class="carousel-dots" id="carousel-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mapa" aria-labelledby="mapa-title" style="position:relative;">
+    <h2 id="mapa-title">Mapa Interativo</h2>
+    <div id="map" role="region" aria-label="Mapa interativo de pontos de lixo em São Paulo"></div>
+
+    <div id="popup-form">
+      <label for="desc-ponto">Descrição do Ponto:</label>
+      <input type="text" id="desc-ponto" placeholder="Ex: Acúmulo na praça central" />
+      <div>
+        <button id="btn-cancelar-ponto">Cancelar</button>
+        <button id="btn-salvar-ponto">Salvar</button>
+      </div>
+    </div>
+  </section>
+  
+  <div id="login-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-button" id="close-login-modal">&times;</span>
+      <h3>Fazer Login</h3>
+      <form id="login-form">
+        <input type="text" id="login-username" placeholder="Usuário" required />
+        <input type="password" id="login-password" placeholder="Senha" required />
+        
+        <div id="login-actions">
+            <button type="submit" id="btn-login-submit">Entrar</button>
+            <button type="button" id="btn-cadastro-redirect">Novo Cadastro</button>
+        </div>
+        <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Usuário Padrão: <strong>teste</strong> | Senha Padrão: <strong>123</strong></p>
+      </form>
+    </div>
+  </div>
+  <section id="contato" aria-label="Formulário de contato">
+    <h2>Contato</h2>
+    <form>
+      <input type="text" name="nome" placeholder="Seu nome" required />
+      <input type="email" name="email" placeholder="Seu e-mail" required />
+      <textarea name="mensagem" placeholder="Sua mensagem" required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 LixoZeroSP — Todos os direitos reservados.</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
